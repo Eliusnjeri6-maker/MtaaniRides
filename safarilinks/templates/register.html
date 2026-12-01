@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Safarilinks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-burgundy: #5B121B;
+            --dark-burgundy: #3C0A11;
+            --warm-beige: #F2E8DC;
+            --soft-beige: #F9F5F0;
+            --ivory: #FAF8F5;
+            --chocolate-brown: #2C1D11;
+            --muted-burgundy: #7A353F;
+            --sand-beige: #E4D5C3;
+            --gold-accent: #C5A059;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--ivory);
+            color: var(--chocolate-brown);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.01em;
+        }
+
+        /* Top Navigation Header */
+        header {
+            background-color: var(--deep-burgundy);
+            color: var(--ivory);
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 2px solid var(--gold-accent);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--ivory);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--gold-accent);
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--ivory);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* Main Registration Wrapper */
+        .main-wrapper {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .register-box {
+            background-color: var(--warm-beige);
+            color: var(--chocolate-brown);
+            width: 100%;
+            max-width: 480px;
+            padding: 45px 35px;
+            border-radius: 8px;
+            border: 1px solid var(--sand-beige);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(91, 18, 27, 0.08);
+            margin: auto;
+        }
+
+        .register-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--deep-burgundy);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .register-box h1 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            margin-bottom: 6px;
+            color: var(--deep-burgundy);
+            font-size: 26px;
+        }
+
+        .subtitle {
+            font-family: 'Cinzel', serif;
+            text-align: center;
+            color: var(--muted-burgundy);
+            margin-bottom: 25px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .register-form p {
+            margin-bottom: 16px;
+        }
+
+        .register-form label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 13px;
+            color: var(--deep-burgundy);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .register-form input {
+            width: 100%;
+            padding: 11px 14px;
+            margin-bottom: 4px;
+            border: 1px solid var(--sand-beige);
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: var(--ivory);
+            color: var(--chocolate-brown);
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .register-form input:focus {
+            border-color: var(--muted-burgundy);
+        }
+
+        .register-form .helptext {
+            display: block;
+            font-size: 11.5px;
+            color: var(--muted-burgundy);
+            margin-top: 4px;
+            margin-bottom: 10px;
+        }
+
+        .register-form .errorlist {
+            list-style: none;
+            color: #8a1c1c;
+            font-size: 12px;
+            margin: 4px 0 8px 0;
+            padding: 0;
+        }
+
+        .register-box button {
+            width: 100%;
+            padding: 13px;
+            background-color: var(--deep-burgundy);
+            color: var(--ivory);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            border: 1px solid var(--gold-accent);
+            border-radius: 4px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .register-box button:hover {
+            background-color: var(--dark-burgundy);
+            color: var(--gold-accent);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .login-link a {
+            color: var(--deep-burgundy);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: var(--gold-accent);
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--deep-burgundy);
+            color: var(--ivory);
+            padding: 40px 7% 25px 7%;
+            border-top: 2px solid var(--gold-accent);
+            text-align: center;
+            margin-top: auto;
+        }
+
+        footer h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            letter-spacing: 2px;
+            color: var(--gold-accent);
+            margin-bottom: 6px;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: rgba(250, 248, 245, 0.8);
+            margin-bottom: 6px;
+        }
+
+        .copyright {
+            font-size: 12px;
+            color: rgba(250, 248, 245, 0.5);
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--muted-burgundy);
+        }
+
+        @media (max-width: 850px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation Bar -->
+    <header>
+        <a href="{% url 'safarilinks:home' %}" class="logo">Mtaani<span>Rides</span></a>
+        <nav>
+            <a href="{% url 'safarilinks:home' %}">Home</a>
+            <a href="{% url 'safarilinks:buses' %}">Buses</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'safarilinks:account' %}">Dashboard</a>
+                <a href="{% url 'safarilinks:my_bookings' %}">My Bookings</a>
+                <a href="{% url 'safarilinks:logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'safarilinks:user_register' %}">Create Account</a>
+                <a href="{% url 'safarilinks:login' %}">Login</a>
+            {% endif %}
+            <a href="/admin/">Admin Panel</a>
+        </nav>
+    </header>
+
+    <!-- Content Area -->
+    <div class="main-wrapper">
+        <div class="register-box">
+            <h1>Create Account</h1>
+            <p class="subtitle">Passenger Registration Portal</p> 
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="messages {{ message.tags }}" style="color: #8a1c1c; text-align: center; margin-bottom: 15px; font-weight: 500; font-size: 13px;">
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="register-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <p>
+                        {{ field.label_tag }}
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <ul class="errorlist">
+                                {% for error in field.errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+
+                        {% if field.help_text %}
+                            <span class="helptext">{{ field.help_text|safe }}</span>
+                        {% endif %}
+                    </p>
+                {% endfor %}
+
+                <button type="submit">Register Account</button>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="{% url 'safarilinks:login' %}">Login here</a>
+            </div>
+            <div class="login-link" style="margin-top: 10px;">
+                <a href="{% url 'safarilinks:home' %}" style="font-weight: normal; color: var(--muted-burgundy);">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <h2>MtaaniRides</h2>
+        <p>&copy; 2026 Bus Booking System. All Rights Reserved.</p>
+        <p class="copyright">Your Journey, Our Priority.</p>
+    </footer>
+
+</body>
+
+</html>

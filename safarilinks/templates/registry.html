@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Data | Safarilinks{% endblock %}
+
+{% block content %}
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<style>
+    :root {
+        --deep-burgundy: #5B121B;
+        --dark-burgundy: #3C0A11;
+        --warm-beige: #F2E8DC;
+        --soft-beige: #F9F5F0;
+        --ivory: #FAF8F5;
+        --chocolate-brown: #2C1D11;
+        --muted-burgundy: #7A353F;
+        --sand-beige: #E4D5C3;
+        --gold-accent: #C5A059;
+    }
+
+    .registry-container {
+        width: 90%;
+        max-width: 680px;
+        margin: 50px auto;
+        background-color: var(--warm-beige);
+        padding: 45px;
+        border-radius: 8px;
+        border: 1px solid var(--sand-beige);
+        position: relative;
+        box-shadow: 0 10px 30px rgba(91, 18, 27, 0.08);
+    }
+
+    .registry-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background-color: var(--deep-burgundy);
+        border-radius: 8px 8px 0 0;
+    }
+
+    .registry-form p {
+        margin-bottom: 20px;
+    }
+
+    .registry-form label {
+        display: block;
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--deep-burgundy);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .registry-form input,
+    .registry-form select,
+    .registry-form textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid var(--sand-beige);
+        background-color: var(--ivory);
+        border-radius: 4px;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--chocolate-brown);
+        box-sizing: border-box;
+        outline: none;
+        transition: border-color 0.3s ease;
+    }
+
+    .registry-form input:focus,
+    .registry-form select:focus,
+    .registry-form textarea:focus {
+        border-color: var(--muted-burgundy);
+    }
+
+    .registry-form .helptext {
+        font-size: 12px;
+        color: var(--muted-burgundy);
+        margin-top: 4px;
+        display: block;
+    }
+
+    .registry-form .errorlist {
+        list-style: none;
+        color: #8a1c1c;
+        font-size: 13px;
+        margin: 4px 0 0 0;
+        padding: 0;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 13px;
+        background-color: var(--deep-burgundy);
+        color: var(--ivory);
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border: 1px solid var(--gold-accent);
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+    }
+
+    .submit-btn:hover {
+        background-color: var(--dark-burgundy);
+        color: var(--gold-accent);
+    }
+</style>
+
+<div class="registry-container">
+    <h2 style="font-family: 'Playfair Display', serif; text-align: center; color: var(--deep-burgundy); margin-bottom: 6px; font-size: 26px;">
+        Register/Update Information
+    </h2>
+    <p style="font-family: 'Cinzel', serif; text-align: center; color: var(--muted-burgundy); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 30px;">
+        Administrative Control Portal
+    </p>
+
+    <form method="POST" enctype="multipart/form-data" class="registry-form">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <p>
+                {{ field.label_tag }}
+                {{ field }}
+
+                {% if field.errors %}
+                    <ul class="errorlist">
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                {% if field.help_text %}
+                    <span class="helptext">{{ field.help_text|safe }}</span>
+                {% endif %}
+            </p>
+        {% endfor %}
+
+        <button type="submit" class="submit-btn">Save Information</button>
+    </form>
+</div>
+{% endblock %}

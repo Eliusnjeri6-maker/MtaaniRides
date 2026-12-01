@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Bus Details ({{ bus.bus_number }}) | MtaaniRides{% endblock %}
+
+{% block content %}
+<style>
+    .bus-details-container {
+        width: 100%;
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .bus-details-title {
+        text-align: center;
+        margin-bottom: 25px;
+        color: navy;
+    }
+
+    .bus-details-card {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        border: 1px solid #e1e8ed;
+    }
+
+    .bus-details-card h2 {
+        color: #1e3a8a;
+        margin-bottom: 10px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+    }
+
+    .bus-details-card h3 {
+        margin: 20px 0 10px;
+        color: navy;
+    }
+
+    .bus-details-card p {
+        margin: 10px 0;
+        font-size: 16px;
+    }
+
+    .route-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        background: lavender;
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    .route-info p { margin: 5px 0;}
+
+    hr {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 25px 0;
+    }
+
+    .booking-panel {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid lavender;
+    }
+
+    .book-btn {
+        display: inline-block;
+        background-color: goldenrod;
+        color: navy;
+        font-weight: bold;
+        padding: 12px 25px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 16px;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .book-btn:hover {
+        background-color: #b8924a;
+    }
+
+    .full-message {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        color: red;
+        font-weight: bold;
+        border: 2px solid red;
+    }
+    
+    .status {
+        color: #555;
+    }
+</style>
+
+<div class="bus-details-container">
+
+    <h1 class="bus-details-title">Detailed Journey View</h1>
+
+    <div class="bus-details-card">
+        <h2>{{ bus.bus_name }}</h2>
+        <p><strong>Status:</strong> Active & Reliable</p>
+        <p><strong>Bus Identification Number:</strong> {{ bus.bus_number }}</p>
+
+        <hr>
+
+        <h3>Bus Capacity</h3>
+        <p><strong>Total Seats:</strong> {{ bus.total_seats }}</p>
+        <p><strong>Currently Available:</strong> {{ available_seats }}</p>
+
+        <hr>
+
+        <h3>Journey Route & Schedule</h3>
+        <div class="route-info">
+            <p><strong>From:</strong> {{ bus.route.departure }}</p>
+            <p><strong>To:</strong> {{ bus.route.destination }}</p>
+            <p><strong>Departure Time:</strong> {{ bus.route.departure_time }}</p>
+            <p><strong>Estimated Arrival:</strong> {{ bus.route.arrival_time }}</p>
+        </div>
+
+        <div class="booking-panel">
+            {% if available_seats > 0 %}
+                <!-- Key Fix: Dynamic link pointing to the correct 'booking' URL -->
+                <a href="{% url 'safarilinks:booking' bus.id %}" class="book-btn">🎫 Book This Bus Now</a>
+            {% else %}
+                <div class="full-message">
+                    <h3>Sorry! This bus is fully booked.</h3>
+                    <p>No seats are available for this specific journey. Please consider an alternative bus.</p>
+                </div>
+            {% endif %}
+            <p style="margin-top:20px;"><a href="{% url 'safarilinks:buses' %}">Back to Bus List</a></p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

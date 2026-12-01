@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings | Safarilinks{% endblock %}
+
+{% block content %}
+<style>
+    .bookings-container { width: 100%; max-width: 900px; margin: 0 auto; }
+    
+    .messages { list-style: none; margin-bottom: 25px; }
+    .messages li { background: #e6f4ea; color: #137333; padding: 14px 20px; border: 1px solid #ceead6; border-radius: 4px; margin-bottom: 10px; font-weight: 500; font-size: 14px; }
+
+    .page-title { color: var(--deep-burgundy); font-size: 30px; margin-bottom: 30px; font-weight: 700; text-align: center; }
+
+    .booking-card { 
+        background-color: var(--warm-beige); 
+        border: 1px solid var(--sand-beige); 
+        border-radius: 6px; 
+        padding: 24px; 
+        margin-bottom: 18px; 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+        box-shadow: 0 4px 15px rgba(91, 18, 27, 0.04);
+    }
+    
+    .booking-info h3 { color: var(--deep-burgundy); margin-bottom: 8px; font-size: 20px; }
+    .booking-info p { color: var(--chocolate-brown); font-size: 14px; margin-bottom: 4px; }
+
+    .no-bookings { text-align: center; color: var(--chocolate-brown); padding: 50px; font-size: 15px; background: var(--warm-beige); border-radius: 6px; border: 1px solid var(--sand-beige); }
+</style>
+
+<div class="bookings-container">
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <h1 class="page-title">My Travel Bookings</h1>
+
+    {% if bookings %}
+        <div>
+            {% for booking in bookings %}
+                <div class="booking-card">
+                    <div class="booking-info">
+                        <h3>{{ booking.bus.bus_name }} <span style="font-size: 14px; font-weight: normal; color: var(--muted-burgundy);">({{ booking.bus.bus_number }})</span></h3>
+                        {% if booking.bus.route %}
+                            <p><strong>Route:</strong> {{ booking.bus.route.departure }} &rarr; {{ booking.bus.route.destination }}</p>
+                            <p><strong>Fare:</strong> ${{ booking.bus.route.fare }} &nbsp;|&nbsp; <strong>Departure:</strong> {{ booking.bus.route.departure_time }}</p>
+                        {% endif %}
+                        <p style="font-size: 12px; color: var(--muted-burgundy); margin-top: 8px;">Booked on: {{ booking.booking_date|date:"M j, Y, P" }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-bookings">
+            <p>You haven't booked any trips yet. Browse available buses and book your journey today!</p>
+            <a href="{% url 'safarilinks:buses' %}" style="display: inline-block; margin-top: 18px; background: var(--deep-burgundy); color: var(--ivory); padding: 11px 22px; border-radius: 4px; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--gold-accent);">View Buses</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

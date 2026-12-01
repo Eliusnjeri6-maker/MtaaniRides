@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Safarilinks{% endblock %}
+
+{% block content %}
+<style>
+    .account-container { width: 100%; max-width: 1100px; margin: 0 auto; }
+    
+    .welcome { 
+        background: linear-gradient(135deg, var(--deep-burgundy), var(--dark-burgundy)); 
+        color: var(--ivory); 
+        padding: 40px; 
+        border-radius: 8px; 
+        margin-bottom: 35px; 
+        border: 1px solid var(--gold-accent);
+        box-shadow: 0 10px 30px rgba(91, 18, 27, 0.1);
+    }
+    
+    .welcome h1 { font-family: 'Playfair Display', serif; font-size: 32px; margin-bottom: 12px; color: var(--gold-accent); }
+    .welcome p { font-size: 15px; color: rgba(250, 248, 245, 0.9); margin-bottom: 8px; }
+    
+    .account-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    
+    .account-card { 
+        background-color: var(--warm-beige); 
+        padding: 30px; 
+        border-radius: 6px; 
+        border: 1px solid var(--sand-beige);
+        position: relative;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .account-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        background-color: var(--muted-burgundy);
+        border-radius: 6px 6px 0 0;
+    }
+
+    .account-card:hover { transform: translateY(-3px); border-color: var(--muted-burgundy); }
+    
+    .account-card h3 { font-family: 'Playfair Display', serif; color: var(--deep-burgundy); margin-bottom: 12px; font-size: 20px; }
+    .account-card p { color: var(--chocolate-brown); font-size: 14px; margin-bottom: 20px; }
+    
+    .account-btn { 
+        display: inline-block; 
+        padding: 11px 22px; 
+        background-color: var(--deep-burgundy); 
+        color: var(--ivory); 
+        text-decoration: none; 
+        border-radius: 4px; 
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border: 1px solid var(--gold-accent);
+        transition: all 0.3s ease;
+    }
+    
+    .account-btn:hover { background-color: var(--dark-burgundy); color: var(--gold-accent); }
+</style>
+
+<div class="account-container">
+    <section class="welcome">
+        <h1>Welcome, {{ user.username }}!</h1>
+        <p>This is your passenger dashboard. Manage your journeys, check your tickets, and update your profile in one place.</p>
+        <p><strong>Account Email:</strong> {{ user.email|default:"No email provided" }}</p>
+    </section>
+
+    <section class="account-grid">
+        <div class="account-card">
+            <h3>Book a Journey</h3>
+            <p>Explore luxury routes and find your next bus destination.</p>
+            <a href="{% url 'safarilinks:buses' %}" class="account-btn">View Buses</a>
+        </div>
+
+        <div class="account-card">
+            <h3>My Tickets</h3>
+            <p>View your upcoming or past confirmed bus bookings.</p>
+            <a href="{% url 'safarilinks:my_bookings' %}" class="account-btn">View My Tickets</a>
+        </div>
+
+        <div class="account-card">
+            <h3>Admin Portal</h3>
+            <p>Access the project management and administration tools.</p>
+            <a href="/admin/" class="account-btn">Admin Tools</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

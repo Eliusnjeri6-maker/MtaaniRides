@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Booking | Safarilinks{% endblock %}
+
+{% block content %}
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<style>
+    :root {
+        --deep-burgundy: #5B121B;
+        --dark-burgundy: #3C0A11;
+        --warm-beige: #F2E8DC;
+        --soft-beige: #F9F5F0;
+        --ivory: #FAF8F5;
+        --chocolate-brown: #2C1D11;
+        --muted-burgundy: #7A353F;
+        --sand-beige: #E4D5C3;
+        --gold-accent: #C5A059;
+    }
+
+    .confirm-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 25px 15px;
+    }
+
+    .confirm-card {
+        background-color: var(--warm-beige);
+        color: var(--chocolate-brown);
+        padding: 35px 40px;
+        border-radius: 8px;
+        width: 100%;
+        max-width: 760px;
+        border: 1px solid var(--sand-beige);
+        position: relative;
+        box-shadow: 0 12px 35px rgba(91, 18, 27, 0.07);
+    }
+
+    .confirm-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background-color: var(--deep-burgundy);
+        border-radius: 8px 8px 0 0;
+    }
+
+    .confirm-header {
+        text-align: center;
+        margin-bottom: 22px;
+    }
+
+    .confirm-subtitle {
+        font-family: 'Cinzel', serif;
+        color: var(--muted-burgundy);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .confirm-card h2 {
+        font-family: 'Playfair Display', serif;
+        color: var(--deep-burgundy);
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .welcome-intro {
+        font-size: 14px;
+        color: var(--chocolate-brown);
+        text-align: center;
+        margin-bottom: 24px;
+        font-weight: 300;
+        line-height: 1.5;
+    }
+
+    .welcome-intro strong {
+        color: var(--deep-burgundy);
+        font-weight: 600;
+    }
+
+    .welcome-intro em {
+        color: var(--muted-burgundy);
+        font-style: italic;
+    }
+
+    .bus-summary-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: var(--soft-beige);
+        border: 1px solid var(--sand-beige);
+        border-radius: 6px;
+        padding: 14px 20px;
+        margin-bottom: 20px;
+    }
+
+    .bus-title-group h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 19px;
+        color: var(--deep-burgundy);
+    }
+
+    .bus-number-badge {
+        font-family: 'Inter', sans-serif;
+        font-size: 11.5px;
+        color: var(--muted-burgundy);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-weight: 600;
+    }
+
+    .capacity-tag {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--deep-burgundy);
+        background-color: var(--warm-beige);
+        padding: 5px 12px;
+        border-radius: 4px;
+        border: 1px solid var(--sand-beige);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    /* Structured Horizontal Itinerary Layout */
+    .itinerary-box {
+        background-color: var(--ivory);
+        border: 1px solid var(--sand-beige);
+        border-radius: 6px;
+        padding: 20px 25px;
+        margin-bottom: 24px;
+        display: grid;
+        grid-template-columns: 2fr 1.2fr 1fr;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .itinerary-col {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .itinerary-label {
+        font-family: 'Cinzel', serif;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--muted-burgundy);
+        margin-bottom: 4px;
+    }
+
+    .itinerary-value {
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--chocolate-brown);
+    }
+
+    .route-arrow {
+        color: var(--gold-accent);
+        font-weight: normal;
+        margin: 0 6px;
+    }
+
+    .fare-price {
+        font-family: 'Playfair Display', serif;
+        font-size: 21px;
+        color: var(--deep-burgundy);
+        font-weight: 700;
+    }
+
+    /* Action Buttons Area */
+    .actions-group {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 15px;
+        border-top: 1px solid var(--sand-beige);
+    }
+
+    .confirm-btn {
+        background-color: var(--deep-burgundy);
+        color: var(--ivory);
+        padding: 12px 26px;
+        border-radius: 4px;
+        text-decoration: none;
+        border: 1px solid var(--gold-accent);
+        cursor: pointer;
+        font-family: 'Inter', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+    }
+
+    .confirm-btn:hover {
+        background-color: var(--dark-burgundy);
+        color: var(--gold-accent);
+    }
+
+    .cancel-link {
+        color: var(--muted-burgundy);
+        text-decoration: none;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+        transition: color 0.3s ease;
+    }
+
+    .cancel-link:hover {
+        color: var(--deep-burgundy);
+        text-decoration: underline;
+    }
+
+    @media (max-width: 700px) {
+        .itinerary-box {
+            grid-template-columns: 1fr;
+            gap: 15px;
+            padding: 16px;
+        }
+
+        .bus-summary-strip {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .actions-group {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .confirm-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="confirm-wrapper">
+    <div class="confirm-card">
+        
+        <div class="confirm-header">
+            <span class="confirm-subtitle">Exclusive Itinerary Review</span>
+            <h2>Confirm Your Reservation</h2>
+        </div>
+
+        <p class="welcome-intro">
+            You are moments away from securing your seat with <strong>MtaaniRides</strong>. 
+            <em>We look forward to delivering an exceptional travel experience tailored to your schedule.</em>
+        </p>
+
+        <div class="bus-summary-strip">
+            <div class="bus-title-group">
+                <h3>{{ bus.bus_name }} <span class="bus-number-badge">({{ bus.bus_number }})</span></h3>
+            </div>
+            <span class="capacity-tag">{{ bus.total_seats }} Fleet Capacity</span>
+        </div>
+
+        {% if bus.route %}
+            <div class="itinerary-box">
+                <div class="itinerary-col">
+                    <span class="itinerary-label">Route Destination</span>
+                    <span class="itinerary-value">
+                        {{ bus.route.departure }} <span class="route-arrow">&rarr;</span> {{ bus.route.destination }}
+                    </span>
+                </div>
+
+                <div class="itinerary-col">
+                    <span class="itinerary-label">Departure Schedule</span>
+                    <span class="itinerary-value">{{ bus.route.departure_time }}</span>
+                </div>
+
+                <div class="itinerary-col" style="text-align: right;">
+                    <span class="itinerary-label">Total Fare</span>
+                    <span class="fare-price">${{ bus.route.fare }}</span>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="actions-group">
+            <a href="{% url 'safarilinks:buses' %}" class="cancel-link">&larr; Return to available buses</a>
+            
+            <form method="POST" style="margin: 0;">
+                {% csrf_token %}
+                <button type="submit" class="confirm-btn">Confirm &amp; Book Now</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,679 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MtaaniRides | Luxury Bus Travel</title>
+
+    <!-- Google Fonts for Classic Luxury Styling -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==============================================================================
+           REFINED LUXURY PALETTE
+           Deep Burgundy:    #5B121B (Primary brand color, headers, primary buttons)
+           Dark Burgundy:    #3C0A11 (Hover states, deep contrast accents)
+           Warm Beige:       #F2E8DC (Secondary sections, card backgrounds)
+           Soft Beige:       #F9F5F0 (Alternate page section backgrounds)
+           Ivory:            #FAF8F5 (Main body background)
+           Chocolate Brown: #2C1D11 (Primary body text, rich readability)
+           Muted Burgundy:   #7A353F (Borders, subtle dividers)
+           Sand Beige:       #E4D5C3 (Subtle borders and input outlines)
+           ============================================================================== */
+
+        :root {
+            --deep-burgundy: #5B121B;
+            --dark-burgundy: #3C0A11;
+            --warm-beige: #F2E8DC;
+            --soft-beige: #F9F5F0;
+            --ivory: #FAF8F5;
+            --chocolate-brown: #2C1D11;
+            --muted-burgundy: #7A353F;
+            --sand-beige: #E4D5C3;
+            --gold-accent: #C5A059;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--ivory);
+            color: var(--chocolate-brown);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.01em;
+        }
+
+        header {
+            background-color: var(--deep-burgundy);
+            color: var(--ivory);
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 2px solid var(--gold-accent);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--ivory);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--gold-accent);
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--ivory);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--gold-accent);
+        }
+
+        .hero {
+            min-height: 480px;
+            padding: 80px 7%;
+            color: var(--ivory);
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(60, 10, 17, 0.95), rgba(60, 10, 17, 0.70)),
+                url("{% static 'images/bus.jpg' %}") center/cover no-repeat;
+            border-bottom: 1px solid var(--sand-beige);
+        }
+
+        .hero-content {
+            max-width: 620px;
+        }
+
+        .hero-tagline {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-accent);
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 4vw, 50px);
+            font-weight: 700;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--gold-accent);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 16px;
+            margin-bottom: 28px;
+            color: rgba(250, 248, 245, 0.9);
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 4px;
+            background-color: var(--deep-burgundy);
+            color: var(--ivory);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid var(--gold-accent);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-burgundy);
+            color: var(--gold-accent);
+            border-color: var(--gold-accent);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--ivory);
+            color: var(--ivory);
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(250, 248, 245, 0.1);
+            color: var(--gold-accent);
+            border-color: var(--gold-accent);
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1300px;
+            margin: 50px auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-subtitle {
+            font-family: 'Cinzel', serif;
+            color: var(--muted-burgundy);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: var(--deep-burgundy);
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background-color: var(--gold-accent);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background-color: var(--warm-beige);
+            padding: 26px 22px;
+            border-radius: 6px;
+            border: 1px solid var(--sand-beige);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--muted-burgundy);
+            border-radius: 6px 6px 0 0;
+            transition: background-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--muted-burgundy);
+        }
+
+        .card:hover::before {
+            background-color: var(--deep-burgundy);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            color: var(--deep-burgundy);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--chocolate-brown);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .card .btn {
+            align-self: flex-start;
+            padding: 10px 18px;
+            font-size: 11px;
+        }
+
+        .info-box {
+            background-color: var(--soft-beige);
+            border-radius: 8px;
+            padding: 40px 30px;
+            margin-top: 50px;
+            border: 1px solid var(--sand-beige);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        .info-item {
+            padding: 15px;
+            border-left: 2px solid var(--muted-burgundy);
+        }
+
+        .info-item h3 {
+            font-size: 16px;
+            color: var(--deep-burgundy);
+            margin-bottom: 6px;
+        }
+
+        .info-item p {
+            font-size: 13px;
+            color: var(--chocolate-brown);
+        }
+
+        .review-section {
+            margin-top: 50px;
+        }
+
+        .review-layout {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 30px;
+        }
+
+        .review-card-container {
+            background-color: var(--warm-beige);
+            padding: 28px;
+            border-radius: 8px;
+            border: 1px solid var(--sand-beige);
+        }
+
+        .review {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--sand-beige);
+        }
+
+        .review:last-child {
+            border-bottom: none;
+        }
+
+        .stars {
+            color: var(--gold-accent);
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+
+        .review p {
+            font-style: italic;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .review strong {
+            font-style: normal;
+            font-size: 12px;
+            color: var(--muted-burgundy);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .review-form {
+            background-color: var(--soft-beige);
+            padding: 28px;
+            border-radius: 8px;
+            border: 1px solid var(--sand-beige);
+        }
+
+        .review-form h3 {
+            color: var(--deep-burgundy);
+            margin-bottom: 6px;
+        }
+
+        .review-form input,
+        .review-form select,
+        .review-form textarea {
+            width: 100%;
+            padding: 11px 14px;
+            margin: 8px 0 14px 0;
+            border: 1px solid var(--sand-beige);
+            background-color: var(--ivory);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--chocolate-brown);
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .review-form input:focus,
+        .review-form select:focus,
+        .review-form textarea:focus {
+            border-color: var(--muted-burgundy);
+        }
+
+        .account-cards {
+            margin-top: 40px;
+        }
+
+        footer {
+            background-color: var(--deep-burgundy);
+            color: var(--ivory);
+            padding: 45px 7% 25px 7%;
+            margin-top: 70px;
+            border-top: 2px solid var(--gold-accent);
+            text-align: center;
+        }
+
+        footer h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            letter-spacing: 2px;
+            color: var(--gold-accent);
+            margin-bottom: 6px;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: rgba(250, 248, 245, 0.8);
+            margin-bottom: 6px;
+        }
+
+        .footer-links {
+            margin: 20px 0;
+        }
+
+        footer a {
+            color: var(--ivory);
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--gold-accent);
+        }
+
+        .copyright {
+            font-size: 12px;
+            color: rgba(250, 248, 245, 0.5);
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--muted-burgundy);
+        }
+
+        @media (max-width: 850px) {
+            .review-layout {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 50px 5%;
+                text-align: center;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Mtaani<span>Rides</span></div>
+
+    <nav>
+        <a href="{% url 'safarilinks:home' %}">Home</a>
+        <a href="{% url 'safarilinks:buses' %}">View Buses</a>
+        <a href="{% url 'safarilinks:login' %}">Book Now</a>
+        <a href="{% url 'safarilinks:account' %}">My Account</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-tagline">Premium Intercity Travel</span>
+        <h1>Welcome to <span>MtaaniRides</span></h1>
+
+        <p>
+            Travel across Kenya with confidence. Discover available buses,
+            choose your preferred journey, book your seat, and manage your
+            tickets with refined comfort and ease.
+        </p>
+
+        <a href="{% url 'safarilinks:buses' %}" class="btn">View Available Buses</a>
+        <a href="{% url 'safarilinks:login' %}" class="btn btn-outline">Book Your Journey</a>
+    </div>
+</section>
+
+<main class="container">
+
+    <div class="section-header">
+        <span class="section-subtitle">Passenger Portal</span>
+        <h2 class="section-title">Your Travel Dashboard</h2>
+    </div>
+
+    <section class="cards">
+
+        <div class="card">
+            <div>
+                <h3>Available Buses</h3>
+                <p>Explore buses, compare routes, and find a suitable journey tailored to your schedule.</p>
+            </div>
+            <a href="{% url 'safarilinks:buses' %}" class="btn">View Buses</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Book Your Seat</h3>
+                <p>Select your preferred bus and proceed seamlessly with your booking details.</p>
+            </div>
+            <a href="{% url 'safarilinks:login' %}" class="btn">Book Now</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>View My Tickets</h3>
+                <p>Access your complete ticket details and manage active booking information.</p>
+            </div>
+            <a href="{% url 'safarilinks:account' %}" class="btn">View Tickets</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Passenger Reviews</h3>
+                <p>Share your experience and assist fellow passengers in choosing their journeys.</p>
+            </div>
+            <a href="#reviews" class="btn">Write a Review</a>
+        </div>
+
+    </section>
+
+    <section class="info-box">
+        <div class="section-header">
+            <span class="section-subtitle">Excellence in Service</span>
+            <h2 class="section-title">Why Choose MtaaniRides?</h2>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <h3>Safe & Reliable</h3>
+                <p>We ensure your travel experience is dependable, safe, and strictly adhering to schedules.</p>
+            </div>
+
+            <div class="info-item">
+                <h3>Affordable Travel</h3>
+                <p>Compare premium options transparently before confirming your ideal trip.</p>
+            </div>
+
+            <div class="info-item">
+                <h3>Convenient Booking</h3>
+                <p>Find your journey effortlessly and manage reservation details anytime.</p>
+            </div>
+
+            <div class="info-item">
+                <h3>Passenger Support</h3>
+                <p>Dedicated assistance for any inquiries concerning your travel itinerary.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="review-section" id="reviews">
+        <div class="section-header">
+            <span class="section-subtitle">Verified Experiences</span>
+            <h2 class="section-title">Passenger Feedback</h2>
+        </div>
+
+        <div class="review-layout">
+
+            <div class="review-card-container">
+                <h3>What Our Passengers Say</h3>
+
+                <div class="review">
+                    <div class="stars">★★★★★</div>
+                    <p>"The booking process was remarkably smooth and reliable."</p>
+                    <strong>Happy Passenger</strong>
+                </div>
+
+                <div class="review">
+                    <div class="stars">★★★★★</div>
+                    <p>"Extremely easy to inspect available travel options and select seats."</p>
+                    <strong>MtaaniRides Customer</strong>
+                </div>
+
+                <div class="review">
+                    <div class="stars">★★★★☆</div>
+                    <p>"An exceptional platform for planning intercity travel effortlessly."</p>
+                    <strong>Regular Traveller</strong>
+                </div>
+            </div>
+
+            <div class="review-form">
+                <h3>Leave Your Review</h3>
+                <p style="font-size: 13px; margin-bottom: 12px;">Tell us about your recent travel experience.</p>
+
+                <form method="get" action="#reviews">
+                    <input type="text" name="passenger_name" placeholder="Your name" required>
+
+                    <select name="rating" required>
+                        <option value="">Choose your rating</option>
+                        <option value="5">★★★★★ Excellent</option>
+                        <option value="4">★★★★ Very Good</option>
+                        <option value="3">★★★ Good</option>
+                        <option value="2">★★ Fair</option>
+                        <option value="1">★ Muted</option>
+                    </select>
+
+                    <textarea name="review" placeholder="Write your feedback here..." rows="4" required></textarea>
+
+                    <button type="submit" class="btn">Submit Review</button>
+                </form>
+
+                <p style="margin-top: 10px; font-size: 11px; color: var(--muted-burgundy);"><small>Review form design interface ready for database integration.</small></p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cards account-cards">
+        <div class="card">
+            <div>
+                <h3>Create Your Account</h3>
+                <p>Register to manage your bookings and passenger profile details.</p>
+            </div>
+            <a href="{% url 'safarilinks:user_register' %}" class="btn">Create Account</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Passenger Login</h3>
+                <p>Sign in to access your personal dashboard and active tickets.</p>
+            </div>
+            <a href="{% url 'safarilinks:login' %}" class="btn">Login</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Ticket Information</h3>
+                <p>Review existing bookings through your personal passenger portal.</p>
+            </div>
+            <a href="{% url 'safarilinks:account' %}" class="btn">My Tickets</a>
+        </div>
+    </section>
+
+</main>
+
+<footer id="contact">
+    <h2>MtaaniRides</h2>
+    <p>Your Journey, Our Priority.</p>
+    <p>Making bus travel easier, one journey at a time.</p>
+
+    <div class="footer-links">
+        <a href="{% url 'safarilinks:home' %}">Home</a>
+        <a href="{% url 'safarilinks:buses' %}">Available Buses</a>
+        <a href="#reviews">Reviews</a>
+        <a href="{% url 'safarilinks:account' %}">My Account</a>
+    </div>
+
+    <p class="copyright">&copy; 2026 MtaaniRides. All rights reserved.</p>
+    <p style="font-size: 11px; opacity: 0.7;">TikTok: @MtaaniRides | Instagram: @SAFARI_LINKS | Facebook</p>
+    <p style="font-size: 11px; opacity: 0.7;">Contacts: 0717958201 / 0139590488</p>
+</footer>
+
+</body>
+</html>
